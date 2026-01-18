@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Barber Turnos" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <title>Barber Turnos (VIP)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- HERO / ARO CENTRAL -->
+    <section class="hero">
+      <button id="ringBtn" class="ring" type="button" aria-label="Iniciar o finalizar servicio" data-mode="normal">
+        <div class="ring-ambient" aria-hidden="true"></div>
+
+        <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <filter id="glowIce" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3.5" result="blur"/>
+              <feColorMatrix in="blur" type="matrix"
+                values="1 0 0 0 0
+                        0 1 0 0 0
+                        0 0 1 0 0
+                        0 0 0 2.4 0" result="boost"/>
+              <feMerge>
+                <feMergeNode in="boost"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+
+            <filter id="glowRed" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4.2" result="blur"/>
+              <feColorMatrix in="blur" type="matrix"
+                values="1 0 0 0 0
+                        0 1 0 0 0
+                        0 0 1 0 0
+                        0 0 0 2.8 0" result="boost"/>
+              <feMerge>
+                <feMergeNode in="boost"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <circle class="ring-track" cx="100" cy="100" r="78"></circle>
+          <circle id="ringProgress" class="ring-progress" cx="100" cy="100" r="78"></circle>
+          <circle id="ringCap" class="ring-cap" cx="100" cy="22" r="4"></circle>
+        </svg>
+
+        <div class="ring-content">
+          <div id="ringState" class="ring-state">INICIAR</div>
+          <div id="ringTime" class="ring-time">--:--</div>
+          <div id="ringEnd" class="ring-end">Termina --:--</div>
+          <div id="ringMeta" class="ring-meta">Libre</div>
+        </div>
+      </button>
+    </section>
+
+    <!-- BOTON AGREGAR CLIENTE -->
+    <div class="below-hero">
+      <button id="addClientBtn" class="pill-btn" type="button" data-state="ok">+ Agregar cliente</button>
+    </div>
+
+    <!-- (MVP) Lista de espera -->
+    <div class="queue-wrap">
+      <div class="queue-title">En espera</div>
+      <div id="queueList" class="queue-list"></div>
+    </div>
+
+    <!-- MODAL NUEVO CLIENTE -->
+    <div id="clientModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="true"></div>
+
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-grab" aria-hidden="true"></div>
+
+        <div class="modal-header">
+          <div class="modal-titlewrap">
+            <div id="modalTitle" class="modal-title">Nuevo cliente</div>
+            <div id="modalSubtitle" class="modal-subtitle">Elegí velocidad</div>
+          </div>
+          <button id="modalCloseBtn" class="icon-btn" type="button" aria-label="Cerrar">✕</button>
+        </div>
+
+        <!-- PASO 1: VELOCIDAD -->
+        <div id="stepSpeed" class="step">
+          <div class="bubble-row">
+            <button class="bubble bubble-ice" data-speed="fast" type="button">Rápido</button>
+            <button class="bubble bubble-ice" data-speed="normal" type="button">Normal</button>
+            <button class="bubble bubble-ice" data-speed="slow" type="button">Lento</button>
+          </div>
+          <div class="hint">Rápido: –10 min · Normal: igual · Lento: +10 / +15 min</div>
+        </div>
+
+        <!-- PASO 2: SERVICIO -->
+        <div id="stepService" class="step is-hidden">
+          <div class="bubble-grid">
+            <button class="bubble bubble-ice" data-service="cut" type="button">Corte</button>
+            <button class="bubble bubble-ice" data-service="cutBeard" type="button">Corte + Barba</button>
+            <button class="bubble bubble-ice" data-service="cutSeal" type="button">Corte + Sellado</button>
+            <button class="bubble bubble-ice" data-service="cutBeardSeal" type="button">Corte + Barba + Sellado</button>
+            <button class="bubble bubble-ice" data-service="color" type="button">Color</button>
+            <button class="bubble bubble-ice" data-service="perm" type="button">Permanente</button>
+          </div>
+
+          <div class="summary">
+            <span class="chip" id="chipSpeed">Velocidad: —</span>
+            <span class="chip" id="chipHint">Elegí un servicio</span>
+          </div>
+        </div>
+
+        <!-- ALERTA HORARIO -->
+        <div id="limitAlert" class="alert is-hidden" role="alert">
+          <div class="alert-title">⚠️ Te hace salir tarde</div>
+          <div id="alertMsg" class="alert-msg">—</div>
+          <div class="alert-actions">
+            <button id="alertCancel" class="btn-ghost" type="button">Cancelar</button>
+            <button id="alertOk" class="btn-danger" type="button">Agregar igual</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
